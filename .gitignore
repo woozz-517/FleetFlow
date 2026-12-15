@@ -1,0 +1,18 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+x64/
+Debug/
+Release/
+
+# SFML (download separately, see README)
+vendor/
+
+# Files written by test / capture modes
+test-result.txt
+test-error.txt
+gui-test-result.txt
+gui-error.txt
+benchmark.txt
+*.log

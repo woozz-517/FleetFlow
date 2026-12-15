@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="src">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\core">
+      <UniqueIdentifier>{0B6E1C1A-6D2E-4C59-9E0B-6A1F0D7C2A11}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\logistics">
+      <UniqueIdentifier>{1C7F2D2B-7E3F-4D6A-8F1C-7B2E1E8D3B22}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\simulation">
+      <UniqueIdentifier>{2D8A3E3C-8F4A-4E7B-9A2D-8C3F2F9E4C33}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\input">
+      <UniqueIdentifier>{3E9B4F4D-9A5B-4F8C-8B3E-9D4A3A0F5D44}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\render">
+      <UniqueIdentifier>{4FAC5A5E-AB6C-4A9D-9C4F-AE5B4B1A6E55}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\tests">
+      <UniqueIdentifier>{5ABD6B6F-BC7D-4BAE-8D5A-BF6C5C2B7F66}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\main.cpp"><Filter>src</Filter></ClCompile>
+    <ClInclude Include="src\core\engine.hpp"><Filter>src\core</Filter></ClInclude>
+    <ClInclude Include="src\core\job_history.hpp"><Filter>src\core</Filter></ClInclude>
+    <ClInclude Include="src\logistics\outbound.hpp"><Filter>src\logistics</Filter></ClInclude>
+    <ClInclude Include="src\logistics\replenishment.hpp"><Filter>src\logistics</Filter></ClInclude>
+    <ClInclude Include="src\logistics\storage_zones.hpp"><Filter>src\logistics</Filter></ClInclude>
+    <ClInclude Include="src\simulation\live.hpp"><Filter>src\simulation</Filter></ClInclude>
+    <ClInclude Include="src\input\person_control.hpp"><Filter>src\input</Filter></ClInclude>
+    <ClInclude Include="src\input\quantity_input.hpp"><Filter>src\input</Filter></ClInclude>
+    <ClInclude Include="src\render\scene.hpp"><Filter>src\render</Filter></ClInclude>
+    <ClInclude Include="src\render\inbound_visuals.hpp"><Filter>src\render</Filter></ClInclude>
+    <ClInclude Include="src\render\outbound_visuals.hpp"><Filter>src\render</Filter></ClInclude>
+    <ClInclude Include="src\render\route_overlay.hpp"><Filter>src\render</Filter></ClInclude>
+    <ClInclude Include="src\tests\live_tests.hpp"><Filter>src\tests</Filter></ClInclude>
+    <ClInclude Include="src\tests\outbound_truck_tests.hpp"><Filter>src\tests</Filter></ClInclude>
+    <ClInclude Include="src\tests\storage_zone_tests.hpp"><Filter>src\tests</Filter></ClInclude>
+  </ItemGroup>
+</Project>
