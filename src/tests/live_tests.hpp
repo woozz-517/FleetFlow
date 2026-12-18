@@ -1,16 +1,17 @@
 ﻿#pragma once
 #include "simulation/live.hpp"
 #include <fstream>
+#include <sstream>
 
 // 같은 난수·작업·입력 순서에서 틱 계산 시간을 측정해 성능 변경 전후를 비교한다.
-inline void liveBenchmark(const std::string& output) {
+inline std::string liveBenchmarkReport() {
+    constexpr int inboundCount=12;
     std::vector<double> timings;
     Warehouse w;
     LiveSimulation sim(w,42);
-    for(int i=0;i<12;++i)
-        w.receive("B"+std::to_string(i),{std::string{char('A'+i%4),char('1'+i%4)},i/4+1});
-    for(int batch=0;batch<2;++batch) {
+    auto runBatch=[&] {
         sim.begin();
+        require(sim.running(),"benchmark batch did not start");
         for(int t=0;sim.running() && t<4000;++t) {
             if(t%25==0) sim.movePerson({0,(t/25)%2? -1:1});
             auto start=std::chrono::steady_clock::now();
@@ -18,19 +19,50 @@ inline void liveBenchmark(const std::string& output) {
             timings.push_back(std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count());
         }
         require(!sim.running(),"benchmark completion timeout");
-        if(batch==0) for(int i=0;i<12;++i) w.ship("B"+std::to_string(i));
+    };
+
+    for(int i=0;i<inboundCount;++i)
+        w.receive("B"+std::to_string(i),{std::string{char('A'+i%4),char('1'+i%4)},i/4+1});
+    runBatch();
+    const int inboundRejected=static_cast<int>(sim.rejected.size());
+    const int outboundCount=static_cast<int>(w.count());
+    require(w.inspections()==inboundCount && outboundCount+inboundRejected==inboundCount,
+            "benchmark inbound count mismatch");
+
+    // 입고 검수에 합격한 물품만 원래 요청 순서(B0, B1, ... B11)대로 출고한다.
+    for(int i=0;i<inboundCount;++i) {
+        const auto id="B"+std::to_string(i);
+        if(w.contains(id)) w.ship(id);
     }
+    runBatch();
+    const int outboundRejected=static_cast<int>(sim.rejected.size())-inboundRejected;
+    require(w.count()==0 && w.inspections()==inboundCount+outboundCount
+            && w.shipments()+outboundRejected==outboundCount,"benchmark outbound count mismatch");
+
     double total=0; for(double t:timings) total+=t;
     std::sort(timings.begin(),timings.end());
-    std::ofstream report(output);
+    std::ostringstream report;
     report << "ticks=" << timings.size() << " replans=" << sim.replans
         << " total_ms=" << total << " mean_ms=" << total/timings.size()
-        << " p95_ms=" << timings[timings.size()*95/100] << " max_ms=" << timings.back() << '\n';
+        << " p95_ms=" << timings[(timings.size()*95-1)/100] << " max_ms=" << timings.back()
+        << " inbound_rejected=" << inboundRejected << " outbound_requested=" << outboundCount
+        << " shipped=" << w.shipments() << " outbound_rejected=" << outboundRejected << '\n';
+    return report.str();
+}
+
+inline void liveBenchmark(const std::string& output) {
+    const auto result=liveBenchmarkReport();
+    std::ofstream report(output);
+    report << result;
+    report.close();
+    require(report.good(),"cannot write benchmark report");
 }
 
 // 매 틱 전후를 독립 비교해 경로 탐색 구현과 별개로 충돌/재고 보존을 검증한다.
 inline void liveSelfTest() {
     std::ofstream report("live-test-progress.txt");
+    // 벤치마크와 같은 입출고 경로를 실행하되 PC마다 달라지는 시간에는 임계값을 두지 않는다.
+    report << "benchmark " << liveBenchmarkReport();
     // 불량 로봇이 도크를 거치지 않고 검수장 출구를 통해 다음 물품을 집는다.
     {
         Warehouse w; std::vector<InboundRequest> stock;
