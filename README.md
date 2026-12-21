@@ -14,6 +14,10 @@ FleetFlow는 로봇 4대가 선반과 검수장, 출고장을 오가는 과정�
 
 ## 🎬 시연
 
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=afay9RR7FGo"><strong>▶ YouTube에서 전체 시연 보기 · 01:55</strong></a>
+</p>
+
 ![로봇 네 대의 위치와 시설별 작업 대기열이 표시된 관제 화면](docs/images/operation.png)
 
 <table>
