@@ -94,10 +94,21 @@ Intel Core i7-9700, Visual Studio 2022, Release x64 환경에서 난수 시드�
 
 ## 🚀 빌드 및 실행
 
-1. [SFML 2.6.2](https://www.sfml-dev.org/download/sfml/2.6.2/)의 **Visual C++ 17 (2022) - 64-bit** 버전을 내려받습니다.
-2. 압축을 풀어 `vendor/SFML-2.6.2` 폴더에 넣습니다. (`vendor/SFML-2.6.2/include`, `vendor/SFML-2.6.2/lib`가 있어야 합니다.)
-3. Visual Studio 2022에서 `FleetFlow.sln`을 열고 **x64** 구성으로 빌드합니다. 필요한 SFML DLL은 빌드할 때 실행 파일 옆으로 복사됩니다.
-4. 실행하면 관제 화면이 열립니다. 글꼴은 Windows의 맑은 고딕(`C:/Windows/Fonts/malgun.ttf`)을 사용합니다.
+Visual Studio 2022에서 **C++를 사용한 데스크톱 개발** 워크로드를 설치합니다.
+
+[SFML 2.6.2](https://www.sfml-dev.org/download/sfml/2.6.2/)의 **Visual C++ 17 (2022) - 64-bit** 버전을 내려받아 저장소 루트에 다음과 같이 압축을 풉니다.
+
+```text
+vendor/
+└── SFML-2.6.2/
+    ├── bin/
+    ├── include/
+    └── lib/
+```
+
+`FleetFlow.sln`을 열고 **Release | x64**로 빌드합니다. 빌드할 때 `bin` 폴더의 SFML DLL이 실행 파일 옆으로 복사됩니다.
+
+`x64/Release/FleetFlow.exe`를 실행하면 관제 화면이 열립니다. 글꼴은 Windows의 맑은 고딕(`C:/Windows/Fonts/malgun.ttf`)을 사용합니다.
 
 | 실행 인자 | 동작 |
 | --- | --- |
