@@ -1,4 +1,4 @@
-<h1 align="center">📦 FleetFlow</h1>
+<h1 align="center">📦 FleetFlow — C++ 기반 다중 로봇 물류 자동화 시뮬레이터</h1>
 
 <p align="center"><strong>로봇 4대가 입고·검수·출고를 수행하는 창고 시뮬레이터</strong></p>
 
