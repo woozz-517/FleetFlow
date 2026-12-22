@@ -1,7 +1,5 @@
 <h1 align="center">📦 FleetFlow — C++ 기반 다중 로봇 물류 자동화 시뮬레이터</h1>
 
-<p align="center"><strong>로봇 4대가 입고·검수·출고를 수행하는 창고 시뮬레이터</strong></p>
-
 <p align="center"><img alt="C++17" src="https://img.shields.io/badge/C%2B%2B17-00599C?style=flat&amp;logo=cplusplus&amp;logoColor=white"> <img alt="SFML 2.6" src="https://img.shields.io/badge/SFML%202.6-427126?style=flat&amp;logo=sfml&amp;logoColor=white"></p>
 
 <p align="center">2026.09.14 – 09.17 · 6인 팀 · 출고 예약과 불합격품 대체 처리</p>
