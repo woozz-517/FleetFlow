@@ -1,4 +1,4 @@
-<h1 align="center">📦 FleetFlow — C++ 기반 다중 로봇 물류 자동화 시뮬레이터</h1>
+<h1 align="center">📦 FleetFlow — C++·SFML 기반 다중 로봇 물류 자동화 시뮬레이터</h1>
 
 <p align="center"><img alt="C++17" src="https://img.shields.io/badge/C%2B%2B17-00599C?style=flat&amp;logo=cplusplus&amp;logoColor=white"> <img alt="SFML 2.6" src="https://img.shields.io/badge/SFML%202.6-427126?style=flat&amp;logo=sfml&amp;logoColor=white"></p>
 
